@@ -8,19 +8,10 @@ export const metadata: Metadata = {
     "Projetos de identidade visual desenvolvidos por Juninho Silva — do conceito à apresentação completa.",
 };
 
-function getEmbedUrl(url: string): string {
-  try {
-    const u = new URL(url);
-    // Add embed param for Canva (works for canva.com and helps on some links)
-    if (!u.searchParams.has("embed")) u.searchParams.set("embed", "");
-    return u.toString();
-  } catch {
-    return url;
-  }
-}
+type Project = (typeof identityProjects)[number] & { pdf?: string };
 
 export default function IdentidadesVisuaisPage() {
-  const projects = identityProjects;
+  const projects = identityProjects as readonly Project[];
 
   return (
     <>
@@ -49,8 +40,8 @@ export default function IdentidadesVisuaisPage() {
         <div className="container">
           <div className="projects-list">
             {projects.map((project) => {
-              const openUrl = project.url;
-              const embedUrl = getEmbedUrl(project.url);
+              const pdf = (project as any).pdf as string | undefined;
+              const openUrl = pdf || project.url;
               return (
                 <article
                   key={project.id}
@@ -63,34 +54,71 @@ export default function IdentidadesVisuaisPage() {
                         <h2 className="project-item-title" id={`${project.id}-title`}>
                           {project.label}
                         </h2>
-                        <p className="project-item-desc">Apresentação de identidade visual</p>
+                        <p className="project-item-desc">Manual de identidade visual</p>
                       </div>
                     </div>
-                    <a
-                      href={openUrl}
-                      className="btn btn-ghost project-item-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Abrir no Canva
-                      <span className="btn-arrow" aria-hidden="true" />
-                    </a>
+                    <div className="project-item-actions">
+                      {pdf ? (
+                        <a
+                          href={pdf}
+                          className="btn btn-primary project-item-link-btn"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Abrir PDF
+                          <span className="btn-arrow" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <a
+                          href={openUrl}
+                          className="btn btn-ghost project-item-link"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Abrir apresentação
+                          <span className="btn-arrow" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
                   </div>
 
-                  <div className="project-embed">
-                    <iframe
-                      src={embedUrl}
-                      title={`Apresentação ${project.label}`}
-                      loading="lazy"
-                      allow="fullscreen"
-                      allowFullScreen
-                      className="project-embed-frame"
-                    />
+                  <div className="project-embed project-embed-pdf">
+                    {pdf ? (
+                      <object
+                        data={`${pdf}#view=FitH`}
+                        type="application/pdf"
+                        className="project-embed-frame"
+                        aria-label={`Manual ${project.label}`}
+                      >
+                        <div className="project-embed-fallback">
+                          <p>Não foi possível carregar o visualizador aqui.</p>
+                          <a
+                            href={pdf}
+                            className="btn btn-outline"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Abrir PDF
+                            <span className="btn-arrow" aria-hidden="true" />
+                          </a>
+                        </div>
+                      </object>
+                    ) : (
+                      <div className="project-embed-fallback">
+                        <p>Apresentação disponível pelo link.</p>
+                        <a href={openUrl} className="btn btn-outline" target="_blank" rel="noopener noreferrer">
+                          Abrir projeto
+                          <span className="btn-arrow" aria-hidden="true" />
+                        </a>
+                      </div>
+                    )}
                   </div>
-                  <p className="embed-fallback-note">
-                    Se a visualização não carregar,{" "}
-                    <a href={openUrl} target="_blank" rel="noopener noreferrer">abra a apresentação no Canva</a>.
-                  </p>
+                  {pdf ? (
+                    <p className="embed-fallback-note">
+                      Prefere ver em tela cheia?{" "}
+                      <a href={pdf} target="_blank" rel="noopener noreferrer">Abrir o PDF</a>.
+                    </p>
+                  ) : null}
                 </article>
               );
             })}
