@@ -8,11 +8,7 @@ export const metadata: Metadata = {
     "Projetos de identidade visual desenvolvidos por Juninho Silva — do conceito à apresentação completa.",
 };
 
-type Project = (typeof identityProjects)[number] & { pdf?: string };
-
 export default function IdentidadesVisuaisPage() {
-  const projects = identityProjects as readonly Project[];
-
   return (
     <>
       <section className="page-hero page-hero-compact" aria-labelledby="iv-title">
@@ -39,89 +35,64 @@ export default function IdentidadesVisuaisPage() {
       <section className="section" aria-label="Projetos de identidade visual">
         <div className="container">
           <div className="projects-list">
-            {projects.map((project) => {
-              const pdf = (project as any).pdf as string | undefined;
-              const openUrl = pdf || project.url;
-              return (
-                <article
-                  key={project.id}
-                  className="project-item reveal"
-                  aria-labelledby={`${project.id}-title`}
-                >
-                  <div className="project-item-head">
-                    <div className="project-item-meta">
-                      <div>
-                        <h2 className="project-item-title" id={`${project.id}-title`}>
-                          {project.label}
-                        </h2>
-                        <p className="project-item-desc">Manual de identidade visual</p>
-                      </div>
-                    </div>
-                    <div className="project-item-actions">
-                      {pdf ? (
-                        <a
-                          href={pdf}
-                          className="btn btn-primary project-item-link-btn"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Abrir PDF
-                          <span className="btn-arrow" aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <a
-                          href={openUrl}
-                          className="btn btn-ghost project-item-link"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Abrir apresentação
-                          <span className="btn-arrow" aria-hidden="true" />
-                        </a>
-                      )}
+            {identityProjects.map((project) => (
+              <article
+                key={project.id}
+                className="project-item reveal"
+                aria-labelledby={`${project.id}-title`}
+              >
+                <div className="project-item-head">
+                  <div className="project-item-meta">
+                    <div>
+                      <h2 className="project-item-title" id={`${project.id}-title`}>
+                        {project.label}
+                      </h2>
+                      <p className="project-item-desc">Manual de identidade visual</p>
                     </div>
                   </div>
+                  <div className="project-item-actions">
+                    <a
+                      href={project.pdf}
+                      className="btn btn-primary project-item-link-btn"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Abrir PDF
+                      <span className="btn-arrow" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
 
-                  <div className="project-embed project-embed-pdf">
-                    {pdf ? (
-                      <object
-                        data={`${pdf}#view=FitH`}
-                        type="application/pdf"
-                        className="project-embed-frame"
-                        aria-label={`Manual ${project.label}`}
+                <div className="project-embed project-embed-pdf">
+                  <object
+                    data={`${project.pdf}#view=FitH`}
+                    type="application/pdf"
+                    className="project-embed-frame"
+                    aria-label={`Manual ${project.label}`}
+                  >
+                    <div className="project-embed-fallback">
+                      <p>Não foi possível carregar o visualizador aqui.</p>
+                      <a
+                        href={project.pdf}
+                        className="btn btn-outline"
+                        target="_blank"
+                        rel="noopener noreferrer"
                       >
-                        <div className="project-embed-fallback">
-                          <p>Não foi possível carregar o visualizador aqui.</p>
-                          <a
-                            href={pdf}
-                            className="btn btn-outline"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            Abrir PDF
-                            <span className="btn-arrow" aria-hidden="true" />
-                          </a>
-                        </div>
-                      </object>
-                    ) : (
-                      <div className="project-embed-fallback">
-                        <p>Apresentação disponível pelo link.</p>
-                        <a href={openUrl} className="btn btn-outline" target="_blank" rel="noopener noreferrer">
-                          Abrir projeto
-                          <span className="btn-arrow" aria-hidden="true" />
-                        </a>
-                      </div>
-                    )}
-                  </div>
-                  {pdf ? (
-                    <p className="embed-fallback-note">
-                      Prefere ver em tela cheia?{" "}
-                      <a href={pdf} target="_blank" rel="noopener noreferrer">Abrir o PDF</a>.
-                    </p>
-                  ) : null}
-                </article>
-              );
-            })}
+                        Abrir PDF
+                        <span className="btn-arrow" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </object>
+                </div>
+                <p className="embed-fallback-note">
+                  Prefere ver em tela cheia?{" "}
+                  <a href={project.pdf} target="_blank" rel="noopener noreferrer">
+                    Abrir o PDF
+                  </a>
+                  .
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

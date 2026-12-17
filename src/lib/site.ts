@@ -82,43 +82,36 @@ export const identityProjects = [
   {
     id: "projeto-01",
     label: "Missionário Store",
-    url: "https://canva.link/oi6oqjssg361nzz",
     pdf: "/portfolio/identidades/projeto-01-manual-missionario-store.pdf",
   },
   {
     id: "projeto-02",
     label: "ISM4 Basketball Coach",
-    url: "https://canva.link/b2bm9guaiejq0sd",
     pdf: "/portfolio/identidades/projeto-02-manual-ism4-basketball-coach.pdf",
   },
   {
     id: "projeto-03",
     label: "JR Cobrança",
-    url: "https://canva.link/pnxdtwm5gekvxi7",
     pdf: "/portfolio/identidades/projeto-03-manual-jr-cobranca.pdf",
   },
   {
     id: "projeto-04",
     label: "Vasconcelos Barbershop",
-    url: "https://canva.link/v42fnlqcoro8u46",
     pdf: "/portfolio/identidades/projeto-04-manual-vasconcelos-barbershop.pdf",
   },
   {
     id: "projeto-05",
     label: "Dani Djes",
-    url: "https://canva.link/4tc0rr8mgpblr5c",
     pdf: "/portfolio/identidades/projeto-05-manual-dani-djes.pdf",
   },
   {
     id: "projeto-06",
     label: "Nina Ribeiro",
-    url: "https://canva.link/euf215fc6lpzy60",
     pdf: "/portfolio/identidades/projeto-06-manual-nina-ribeiro.pdf",
   },
   {
     id: "projeto-07",
     label: "Gene Genial",
-    url: "https://canva.link/qe6p1zgxae0mpi3",
     pdf: "/portfolio/identidades/projeto-07-manual-gene-genial.pdf",
   },
 ] as const;
